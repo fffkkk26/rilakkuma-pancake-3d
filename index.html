@@ -4,8 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>轻松熊的松饼大冒险 3D</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.staticfile.net/three.js/r128/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://s4.zstatic.net/ajax/libs/three.js/r128/three.min.js"><\/script>');
+    }
+  </script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+    }
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
       --cream: #FFF8EC;
@@ -2087,8 +2097,9 @@
         lastRecvAt: 0,
         relayMode: false,
         brokers: [
-          { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' },
-          { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' }
+          { name: 'EMQX-CN', url: 'wss://broker-cn.emqx.io:8084/mqtt' },
+          { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
+          { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' }
         ],
         iceConfig: {
           iceServers: [
